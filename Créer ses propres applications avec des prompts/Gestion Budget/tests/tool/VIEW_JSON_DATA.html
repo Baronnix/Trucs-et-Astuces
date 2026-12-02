@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Données JSON 2 Ans - Budget App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        main {
+            padding: 40px 30px;
+        }
+        
+        section {
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        button, a.button {
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        button:hover, a.button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .preview {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 6px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.85em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Données JSON - 2 Ans</h1>
+            <p>Données complètes et prêtes à importer</p>
+        </header>
+        
+        <main>
+            <!-- Section Statistiques -->
+            <section>
+                <h2><span class="emoji">📈</span> Statistiques</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">4</div>
+                        <div class="label">Comptes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">500+</div>
+                        <div class="label">Opérations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">25</div>
+                        <div class="label">Catégories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">24</div>
+                        <div class="label">Mois</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section Fichiers -->
+            <section>
+                <h2><span class="emoji">💾</span> Fichiers JSON Disponibles</h2>
+                
+                <div class="info">
+                    <strong>📁 2 fichiers JSON générés :</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><strong>data-2years.json</strong> (260 KB) - Données complètes 2024-2025</li>
+                        <li><strong>generate-json.js</strong> (12 KB) - Script de génération</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 20px; color: #764ba2;">📥 Télécharger ou importer</h3>
+                
+                <div class="button-group">
+                    <a href="data-2years.json" class="button" download>⬇️ Télécharger data-2years.json</a>
+                    <button onclick="importFromFile()">📤 Importer dans l'app</button>
+                    <button onclick="showPreview()">👁️ Afficher aperçu</button>
+                </div>
+            </section>
+            
+            <!-- Section Contenu -->
+            <section>
+                <h2><span class="emoji">📋</span> Contenu des données</h2>
+                
+                <h3>🏦 Comptes (4)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>Solde initial</th>
+                            <th>Couleur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Compte Courant</td>
+                            <td>Courant</td>
+                            <td>2 500 €</td>
+                            <td>Bleu (#3498db)</td>
+                        </tr>
+                        <tr>
+                            <td>Compte Épargne</td>
+                            <td>Épargne</td>
+                            <td>15 000 €</td>
+                            <td>Vert (#27ae60)</td>
+                        </tr>
+                        <tr>
+                            <td>Livret A</td>
+                            <td>Livret</td>
+                            <td>8 500 €</td>
+                            <td>Rouge (#e74c3c)</td>
+                        </tr>
+                        <tr>
+                            <td>Compte Conjoint</td>
+                            <td>Courant</td>
+                            <td>5 000 €</td>
+                            <td>Orange (#f39c12)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="margin-top: 20px;">💸 Opérations</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Revenus</strong> : Salaire mensuel (2 800 €), Allocations, Intérêts</li>
+                    <li><strong>Dépenses fixes</strong> : Loyer (1 200 €), Charges, Abonnements</li>
+                    <li><strong>Dépenses variables</strong> : Alimentation, Restaurants, Carburant, Shopping, Loisirs</li>
+                    <li><strong>Virements</strong> : 500 € mensuels vers compte épargne</li>
+                </ul>
+                
+                <h3 style="margin-top: 20px;">🏷️ Catégories (25)</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;">
+                    <div>
+                        <strong>Dépenses (18)</strong>
+                        <ul style="margin-top: 5px; margin-left: 20px; font-size: 0.9em;">
+                            <li>🏠 Logement</li>
+                            <li>⚡ Électricité</li>
+                            <li>💧 Eau</li>
+                            <li>🔥 Gaz</li>
+                            <li>📱 Internet/Téléphone</li>
+                            <li>🛡️ Assurances</li>
+                            <li>🍔 Alimentation</li>
+                            <li>🍽️ Restaurants</li>
+                            <li>🚗 Transport</li>
+                            <li>⛽ Carburant</li>
+                            <li>⚕️ Santé</li>
+                            <li>🎮 Loisirs</li>
+                            <li>📺 Abonnements</li>
+                            <li>📋 Impôts</li>
+                            <li>🐕 Animaux</li>
+                            <li>🛍️ Shopping</li>
+                            <li>✈️ Vacances</li>
+                            <li>📌 Divers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>Revenus (7)</strong>
+                        <ul style="margin-top: 5px; margin-left: 20px; font-size: 0.9em;">
+                            <li>💼 Salaire</li>
+                            <li>📦 Allocations</li>
+                            <li>💰 Revenus complémentaires</li>
+                            <li>↩️ Remboursements</li>
+                            <li>🏘️ Revenus locatifs</li>
+                            <li>📈 Intérêts</li>
+                            <li>➕ Autres revenus</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section Utilisation -->
+            <section>
+                <h2><span class="emoji">🚀</span> Comment utiliser</h2>
+                
+                <h3>Méthode 1 : Importer directement</h3>
+                <div class="info">
+                    <strong>✅ Le plus simple :</strong>
+                    <ol style="margin-top: 10px; margin-left: 20px;">
+                        <li>Cliquez sur le bouton "Importer dans l'app"</li>
+                        <li>Sélectionnez le fichier <code>data-2years.json</code></li>
+                        <li>Validez l'import</li>
+                        <li>Explorez l'application avec 2 ans de données ! 🎉</li>
+                    </ol>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Méthode 2 : Télécharger et importer manuellement</h3>
+                <div class="info">
+                    <strong>📥 Pour avoir une sauvegarde locale :</strong>
+                    <ol style="margin-top: 10px; margin-left: 20px;">
+                        <li>Cliquez sur "Télécharger data-2years.json"</li>
+                        <li>Le fichier est sauvegardé sur votre ordinateur</li>
+                        <li>Ouvrez l'application (index.html)</li>
+                        <li>Allez dans "Importation/Exportation"</li>
+                        <li>Cliquez "Importer" et sélectionnez le fichier téléchargé</li>
+                    </ol>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Méthode 3 : Générer de nouvelles données</h3>
+                <div class="info">
+                    <strong>⚙️ Si vous modifiez le générateur :</strong>
+                    <div class="code-block">node generate-json.js > data-2years.json</div>
+                </div>
+            </section>
+            
+            <!-- Section Aperçu -->
+            <section>
+                <h2><span class="emoji">👁️</span> Aperçu des données</h2>
+                
+                <button onclick="togglePreview()">Afficher/Masquer l'aperçu</button>
+                
+                <div id="preview-container" style="display: none; margin-top: 20px;">
+                    <div class="preview" id="json-preview">
+                        Chargement...
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section Structure -->
+            <section>
+                <h2><span class="emoji">🏗️</span> Structure JSON</h2>
+                
+                <div class="code-block">
+{
+  "accounts": [
+    {
+      "id": "acc_001",
+      "name": "Compte Courant",
+      "type": "Courant",
+      "balance": 2500,
+      "date": "2024-01-15",
+      "description": "...",
+      "color": "#3498db",
+      "active": true,
+      "createdAt": "2024-01-15T00:00:00.000Z"
+    },
+    // ... 3 autres comptes
+  ],
+  "operations": [
+    {
+      "id": "id_...",
+      "date": "2024-01-01T00:00:00.000Z",
+      "accountId": "acc_001",
+      "type": "income",
+      "amount": 2800,
+      "categoryId": "cat_income_001",
+      "label": "Salaire mensuel",
+      "description": "Salaire principal",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    // ... 500+ opérations
+  ],
+  "categories": [
+    {
+      "id": "cat_expense_001",
+      "name": "Logement",
+      "type": "expense",
+      "icon": "🏠",
+      "color": "#3498db",
+      "active": true
+    },
+    // ... 24 autres catégories
+  ],
+  "recurring": [],
+  "lastAccountId": "acc_001",
+  "settings": {
+    "currency": "€",
+    "dateFormat": "fr",
+    "theme": "light",
+    "historyPeriod": "6",
+    "forecastDuration": "3"
+  }
+}
+                </div>
+            </section>
+            
+            <!-- Section Info -->
+            <section>
+                <h2><span class="emoji">ℹ️</span> Informations</h2>
+                
+                <div class="success">
+                    <strong>✅ Données valides et testées</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Format : JSON valide compatible avec l'application</li>
+                        <li>Période : 1er janvier 2024 - 31 décembre 2025</li>
+                        <li>Données réalistes : revenus, dépenses, virements</li>
+                        <li>Importable directement dans l'application</li>
+                        <li>Pas de doublons ni d'erreurs</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Application de Gestion de Budget Familial © 2026</p>
+            <p>Données JSON générées pour 2 ans (2024-2025)</p>
+        </footer>
+    </div>
+    
+    <script>
+        function importFromFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                const text = await file.text();
+                const data = JSON.parse(text);
+                localStorage.setItem('appState', JSON.stringify(data));
+                alert('✅ Données importées avec succès!\n\nFermez cet onglet et rafraîchissez index.html');
+            };
+            input.click();
+        }
+        
+        function togglePreview() {
+            const container = document.getElementById('preview-container');
+            container.style.display = container.style.display === 'none' ? 'block' : 'none';
+            if (container.style.display === 'block') {
+                loadPreview();
+            }
+        }
+        
+        async function loadPreview() {
+            try {
+                const response = await fetch('data-2years.json');
+                const data = await response.json();
+                
+                // Afficher un aperçu limité
+                const preview = {
+                    accounts: data.accounts.length + " comptes",
+                    operations: data.operations.length + " opérations",
+                    categories: data.categories.length + " catégories",
+                    "premier_compte": data.accounts[0],
+                    "première_opération": data.operations[0],
+                    "première_catégorie": data.categories[0]
+                };
+                
+                document.getElementById('json-preview').textContent = JSON.stringify(preview, null, 2);
+            } catch (e) {
+                document.getElementById('json-preview').textContent = 'Erreur: ' + e.message;
+            }
+        }
+        
+        function showPreview() {
+            togglePreview();
+        }
+    </script>
+</body>
+</html>

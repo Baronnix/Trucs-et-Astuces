@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guide utilisateur — Budget Family</title>
+    <style>
+        :root { color-scheme: light; font-family: system-ui, sans-serif; color: #24233a; background: #f5f2fb; }
+        body { margin: 0; line-height: 1.65; }
+        header { padding: 2rem 1rem; background: #4d397f; color: white; }
+        header div, main, footer { max-width: 1050px; margin: auto; }
+        header h1 { margin: 0; }
+        main { padding: 1rem; }
+        nav, section { background: white; border-radius: .7rem; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+        nav ul { columns: 2; }
+        h2 { color: #4d397f; border-bottom: 2px solid #e8ddfa; padding-bottom: .35rem; }
+        h3 { color: #4d397f; margin-bottom: .3rem; }
+        a { color: #493481; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .feature-card { background: #f8f6ff; border: 2px solid #d5c7f0; border-radius: .7rem; padding: 1rem; }
+        .feature-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+        .feature-card h3 a { text-decoration: none; }
+        .feature-card h3 a:hover, .feature-card h3 a:focus-visible { text-decoration: underline; }
+        .feature-card p { margin: 0; }
+        .notice { border-left: .35rem solid #b65130; background: #fff3e7; padding: .8rem 1rem; }
+        .tip { border-left: .35rem solid #537a65; background: #eef9f1; padding: .8rem 1rem; }
+        code, kbd { background: #eeeaf5; padding: .1rem .25rem; border-radius: .2rem; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { text-align: left; vertical-align: top; border: 1px solid #ded9e9; padding: .5rem; }
+        th { background: #f2edf9; }
+        footer { padding: 1rem; color: #57516a; }
+        @media (max-width: 600px) { nav ul { columns: 1; } nav, section { padding: 1rem; } }
+        @media print { :root { background: white; } header { color: black; background: white; } section { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Guide utilisateur</h1>
+        <p>Budget Family — versions HTML et Windows portable</p>
+        <p>État de l'application au 25 novembre 2026</p>
+    </div>
+</header>
+<main>
+    <nav aria-label="Sommaire">
+        <strong>Sommaire</strong>
+        <ul>
+            <li><a href="#fonctionnalites">Fonctionnalités par écran</a></li>
+            <li><a href="#demarrer">1. Démarrer</a></li>
+            <li><a href="#comptes">2. Comptes</a></li>
+            <li><a href="#operations">3. Opérations</a></li>
+            <li><a href="#categories">4. Catégories et couleurs</a></li>
+            <li><a href="#tableau-bord">5. Tableau de bord</a></li>
+            <li><a href="#analyse">6. Analyse et graphiques</a></li>
+            <li><a href="#prevision">7. Prévisionnel</a></li>
+            <li><a href="#donnees">8. Sauvegarder et transférer</a></li>
+            <li><a href="#limites">9. Fonctions incomplètes</a></li>
+            <li><a href="#depannage">10. Dépannage</a></li>
+        </ul>
+    </nav>
+
+    <section id="fonctionnalites">
+        <h2>Fonctionnalités par écran</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <h3><a href="#tableau-bord">📊 Tableau de bord</a></h3>
+                <p>Consulter le solde total, les revenus, les dépenses et l'épargne du mois, ainsi que les soldes des comptes. Certains indicateurs ne sont pas encore calculés.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#comptes">🏦 Comptes</a></h3>
+                <p>Créer, modifier, archiver ou supprimer un compte et consulter son solde.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#operations">📋 Opérations</a></h3>
+                <p>Ajouter des revenus et dépenses, rechercher, filtrer, consulter les totaux et supprimer une opération. La modification et les virements sont incomplets.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#categories">🏷️ Catégories</a></h3>
+                <p>Créer des catégories de revenus ou de dépenses, choisir leurs couleurs et appliquer la palette pastel.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#limites">🔄 Récurrentes</a></h3>
+                <p>Écran et formulaire présents, mais création et génération automatique non opérationnelles.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#analyse">📈 Analyse</a></h3>
+                <p>Sélectionner une période et des comptes, consulter les statistiques et filtrer ensemble les graphiques par catégorie.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#prevision">🔮 Prévisionnel</a></h3>
+                <p>Consulter une estimation sur trois mois et les moyennes historiques par catégorie, avec les limites indiquées dans le guide.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#donnees">💾 Données</a></h3>
+                <p>Exporter une sauvegarde JSON, importer des données en remplacement ou charger les données de test.</p>
+            </article>
+            <article class="feature-card">
+                <h3><a href="#limites">⚙️ Paramètres</a></h3>
+                <p>Écran présent, mais commandes non connectées. Le bouton lune de l'en-tête permet de changer de thème.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="demarrer">
+        <h2>1. Démarrer</h2>
+        <h3>Version HTML</h3>
+        <ol>
+            <li>Conservez ensemble <code>index.html</code>, <code>styles.css</code>, <code>app.js</code> et les autres fichiers fournis.</li>
+            <li>Ouvrez <a href="index.html">index.html</a> dans votre navigateur.</li>
+            <li>Utilisez le menu latéral ; sur petit écran, ouvrez-le avec le bouton ☰.</li>
+        </ol>
+        <h3>Version Windows portable</h3>
+        <ol>
+            <li>Dans le dossier <code>portable\Budget Family-win32-x64</code>, ouvrez <a href="portable/Budget%20Family-win32-x64/Budget%20Family.exe">Budget Family.exe</a> sur Windows 64 bits.</li>
+            <li>Conservez et déplacez <strong>tout le dossier</strong>, y compris son sous-dossier <code>data</code>, et vérifiez qu'il est accessible en écriture.</li>
+        </ol>
+        <p>La version portable fonctionne sans installation. La version HTML et la version portable ont chacune leur propre stockage : elles ne se synchronisent pas automatiquement.</p>
+        <p class="tip">Pour commencer : créez un compte, puis des opérations ; utilisez ensuite Analyse pour les consulter et Données pour créer une sauvegarde.</p>
+    </section>
+
+    <section id="comptes">
+        <h2>2. Comptes</h2>
+        <ol>
+            <li>Dans <strong>Comptes</strong>, cliquez sur <strong>+ Nouveau compte</strong>.</li>
+            <li>Renseignez le nom, le type, le solde initial et sa date. Vous pouvez ajouter une description et choisir une couleur.</li>
+            <li>La case <strong>Compte actif</strong> permet d'indiquer si le compte est actif ou archivé. Cliquez sur <strong>Enregistrer</strong>.</li>
+            <li>Pour modifier un compte, cliquez sur son crayon, modifiez les champs puis enregistrez. La corbeille demande confirmation avant suppression.</li>
+        </ol>
+        <p>Le solde affiché part du solde initial et tient compte des revenus et dépenses associés. La date du solde initial n'exclut pas les opérations antérieures, et les opérations futures sont également prises en compte.</p>
+        <p class="notice"><strong>Attention :</strong> supprimer un compte ne supprime pas ses opérations ; elles peuvent alors apparaître sans nom de compte. L'archivage n'exclut pas le compte des calculs ou des listes.</p>
+    </section>
+
+    <section id="operations">
+        <h2>3. Opérations</h2>
+        <h3>Ajouter un revenu ou une dépense</h3>
+        <ol>
+            <li>Dans <strong>Opérations</strong>, cliquez sur <strong>+ Nouvelle opération</strong>.</li>
+            <li>Indiquez la date, le compte, le type, le montant et la catégorie ; ajoutez si nécessaire un libellé et une description.</li>
+            <li>Cliquez sur <strong>Enregistrer</strong>. Le dernier compte utilisé est proposé à la prochaine saisie.</li>
+        </ol>
+        <p>Utilisez normalement un montant positif et choisissez le type <strong>Revenu</strong> ou <strong>Dépense</strong>. La liste de catégories n'est pas filtrée par type : choisissez vous-même une catégorie adaptée. Le champ « Commentaire » n'est actuellement pas enregistré.</p>
+        <h3>Rechercher et filtrer</h3>
+        <ul>
+            <li>Par défaut, la liste couvre la période allant de la même date trois mois auparavant jusqu'à aujourd'hui, bornes incluses. Si le mois de départ est plus court, son dernier jour est utilisé.</li>
+            <li>Les dates les plus récentes sont en tête. À date identique, la création la plus récente vient en premier.</li>
+            <li>Filtrez par texte (libellé, description ou nom de compte), compte, catégorie, type et dates. Les filtres se cumulent.</li>
+            <li>Effacez les deux dates pour voir tout l'historique, y compris les opérations futures ; <strong>Réinitialiser</strong> efface les autres filtres et rétablit les trois mois.</li>
+            <li>La ligne <strong>Total des opérations affichées</strong> additionne les revenus et les dépenses correspondant aux filtres ; elle exclut les virements.</li>
+        </ul>
+        <p class="notice"><strong>Limites importantes :</strong> le bouton crayon d'une opération ouvre une nouvelle saisie au lieu de modifier l'opération existante. Ne l'utilisez pas pour corriger une opération. La corbeille supprime immédiatement, sans confirmation. Le type « Virement » n'effectue pas correctement un transfert entre comptes ; ne l'utilisez pas pour calculer des soldes fiables.</p>
+    </section>
+
+    <section id="categories">
+        <h2>4. Catégories et couleurs</h2>
+        <p>Dans <strong>Catégories</strong>, choisissez l'onglet <strong>Dépenses</strong> ou <strong>Revenus</strong>. L'application initialise 18 catégories de dépenses et 7 de revenus lorsque la liste est vide.</p>
+        <ol>
+            <li>Pour créer une catégorie, cliquez sur <strong>+ Nouvelle catégorie</strong>, saisissez son nom, son type, sa couleur et éventuellement une icône, puis enregistrez.</li>
+            <li>Pour changer la couleur d'une catégorie existante, utilisez son sélecteur <strong>Couleur</strong>. La couleur est enregistrée et utilisée dans les graphiques.</li>
+            <li>Pour recolorer toutes les catégories, cliquez sur <strong>Appliquer la palette pastel</strong> et confirmez. Les couleurs existantes sont remplacées.</li>
+        </ol>
+        <p>Le nom et le type d'une catégorie existante ne sont pas modifiables depuis cet écran.</p>
+    </section>
+
+    <section id="tableau-bord">
+        <h2>5. Tableau de bord</h2>
+        <p>Le tableau de bord présente le total des soldes, les revenus et dépenses du mois actuel et leur différence (« Épargne réalisée »). Le résumé des comptes montre également les soldes.</p>
+        <p class="notice">Le sélecteur de période du tableau de bord n'est pas encore connecté. Dans le résumé, les montants de revenus et dépenses du mois sont des totaux globaux répétés pour chaque compte, pas des totaux par compte. Les montants à venir et les listes « Top » ne sont pas calculés.</p>
+        <p>Le bouton lune en haut de l'écran permet de basculer entre les thèmes clair et sombre.</p>
+    </section>
+
+    <section id="analyse">
+        <h2>6. Analyse et graphiques</h2>
+        <ol>
+            <li>Dans <strong>Analyse</strong>, choisissez une période : mois actuel, mois précédent, trimestre, année actuelle ou période personnalisée. Pour cette dernière, renseignez les dates souhaitées.</li>
+            <li>Sélectionnez les comptes dans la liste ; sur Windows, utilisez généralement <kbd>Ctrl</kbd> + clic pour en choisir plusieurs. Sans compte sélectionné, aucune opération n'est affichée.</li>
+            <li>Consultez le résumé, le graphique circulaire des dépenses et le tableau des dépenses par catégorie.</li>
+            <li>Dans le graphique mensuel, chaque mois comporte deux barres empilées : <strong>R</strong> pour revenus et <strong>D</strong> pour dépenses ; chaque couleur correspond à une catégorie. Les montants négatifs sont sous zéro.</li>
+        </ol>
+        <h3>Filtrer les deux graphiques par catégorie</h3>
+        <ol>
+            <li>Cliquez sur une catégorie dans une légende, une portion du graphique circulaire ou un segment des barres.</li>
+            <li>Pour en ajouter plusieurs, utilisez les légendes ou la couronne extérieure du graphique circulaire. Cliquez à nouveau sur une catégorie pour la désélectionner.</li>
+            <li>Cliquez sur <strong>Effacer la sélection des catégories</strong> pour tout afficher de nouveau.</li>
+        </ol>
+        <p>La sélection de catégories filtre les deux graphiques ensemble, mais ne modifie pas le résumé ni le tableau. La période et les comptes influencent tous ces éléments. Une catégorie de revenu peut être sélectionnée dans la légende du graphique mensuel. Les catégories de dépenses à total négatif ne sont pas représentées dans le graphique circulaire.</p>
+        <p>La « Moyenne mensuelle » du résumé est une estimation des <strong>revenus</strong> par mois, et non une moyenne des dépenses. Si aucun graphique n'apparaît, vérifiez les dates, les comptes et la sélection de catégories.</p>
+    </section>
+
+    <section id="prevision">
+        <h2>7. Prévisionnel</h2>
+        <p>Choisissez une période d'historique de 3, 6 ou 12 mois. Le tableau affiche trois mois, à partir du mois actuel, et une ligne « Total des périodes affichées ». Un second tableau présente les moyennes historiques de dépenses par catégorie et leurs totaux.</p>
+        <p class="notice"><strong>À utiliser avec prudence :</strong> il s'agit d'une estimation rudimentaire, pas d'un solde futur fiable. Le calcul des revenus utilise toutes les opérations de revenu et un diviseur lié au nombre d'opérations historiques. La vue hebdomadaire/annuelle et la modification des moyennes ne sont pas opérationnelles. Les récurrences ne peuvent pas encore être créées depuis l'interface.</p>
+    </section>
+
+    <section id="donnees">
+        <h2>8. Sauvegarder, restaurer et transférer</h2>
+        <h3>Exporter</h3>
+        <ol>
+            <li>Ouvrez <strong>Données</strong> puis cliquez sur <strong>Exporter les données</strong>.</li>
+            <li>Conservez le fichier <code>budget-data-AAAA-MM-JJ.json</code> dans un endroit sûr. Répétez l'opération régulièrement.</li>
+        </ol>
+        <h3>Importer ou transférer entre versions</h3>
+        <ol>
+            <li>Exportez d'abord vos données actuelles dans chaque version pour pouvoir revenir en arrière.</li>
+            <li>Dans la version de destination, ouvrez <strong>Données</strong>, choisissez le fichier JSON avec <strong>Importer un fichier</strong> ou le sélecteur de fichier, puis vérifiez l'aperçu.</li>
+            <li>Confirmez uniquement si vous acceptez le <strong>remplacement</strong> des données de destination. L'import ne fusionne pas les données.</li>
+            <li>Après rechargement, vérifiez vos comptes et opérations.</li>
+        </ol>
+        <p class="notice">N'importez que des fichiers fiables. L'import vérifie la syntaxe JSON, mais ne garantit pas la validité complète du contenu. Le bouton <strong>Charger données de test</strong> remplace lui aussi les données après confirmation ; ne l'utilisez qu'après sauvegarde. Dans la version ouverte directement comme fichier HTML, le chargement du fichier de test peut être bloqué par le navigateur.</p>
+        <p>Les données HTML sont enregistrées dans le stockage local du navigateur ; un changement de navigateur ou l'effacement de ses données peut les rendre indisponibles. L'application portable utilise le dossier <code>data</code>. Un export JSON est une copie séparée, non chiffrée : protégez-la.</p>
+    </section>
+
+    <section id="limites">
+        <h2>9. Fonctions incomplètes</h2>
+        <ul>
+            <li><strong>Récurrentes :</strong> l'écran et le formulaire sont présents, mais la création et la génération automatique ne sont pas opérationnelles.</li>
+            <li><strong>Paramètres :</strong> les listes de devise, date, thème et prévision ainsi que le bouton de suppression des données ne sont pas connectés. Utilisez le bouton lune pour le thème.</li>
+            <li><strong>Virements et modification d'opération :</strong> voir les avertissements de la section Opérations.</li>
+            <li><strong>Prévisionnel et tableau de bord :</strong> voir les avertissements de leurs sections respectives.</li>
+        </ul>
+    </section>
+
+    <section id="depannage">
+        <h2>10. Dépannage</h2>
+        <table>
+            <thead><tr><th>Situation</th><th>À vérifier</th></tr></thead>
+            <tbody>
+                <tr><td>Une opération ancienne ou future manque</td><td>Dans Opérations, effacez les deux dates et vérifiez tous les autres filtres.</td></tr>
+                <tr><td>Analyse vide</td><td>Vérifiez la période, sélectionnez au moins un compte et effacez la sélection de catégories.</td></tr>
+                <tr><td>Les données ont disparu</td><td>Vérifiez la version et le profil de navigateur utilisés, ou la présence du dossier portable <code>data</code>. Restaurez un export JSON si nécessaire.</td></tr>
+                <tr><td>Impossible d'enregistrer</td><td>Vérifiez que le stockage local du navigateur est disponible ou que le dossier portable est accessible en écriture ; contrôlez l'espace disque.</td></tr>
+                <tr><td>L'import échoue</td><td>Vérifiez que le fichier est un JSON de sauvegarde valide et fiable. Ne réessayez pas avec un fichier incertain sans sauvegarder les données actuelles.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer>Pour les règles de calcul, le format des données et les écarts connus, consultez <code>SPECIFICATION_ACTUELLE.md</code> dans le même dossier.</footer>
+</body>
+</html>

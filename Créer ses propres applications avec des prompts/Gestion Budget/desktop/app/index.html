@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de Budget Familial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Navigation latérale -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>💰 Budget Family</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-screen="dashboard" class="nav-link active">📊 Tableau de bord</a></li>
+                <li><a href="#" data-screen="accounts" class="nav-link">🏦 Comptes</a></li>
+                <li><a href="#" data-screen="operations" class="nav-link">📋 Opérations</a></li>
+                <li><a href="#" data-screen="categories" class="nav-link">🏷️ Catégories</a></li>
+                <li><a href="#" data-screen="recurring" class="nav-link">🔄 Récurrentes</a></li>
+                <li><a href="#" data-screen="analytics" class="nav-link">📈 Analyse</a></li>
+                <li><a href="#" data-screen="forecast" class="nav-link">🔮 Prévisionnel</a></li>
+                <li><a href="#" data-screen="import-export" class="nav-link">💾 Données</a></li>
+                <li><a href="#" data-screen="settings" class="nav-link">⚙️ Paramètres</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle">☰</button>
+                <div class="header-controls">
+                    <button class="theme-toggle">🌙</button>
+                </div>
+            </header>
+
+            <!-- SCREEN: Tableau de bord -->
+            <section id="dashboard" class="screen active">
+                <div class="screen-header">
+                    <h2>Tableau de bord</h2>
+                    <div class="period-selector">
+                        <select id="dashboard-period">
+                            <option>Mois actuel</option>
+                            <option>Mois précédent</option>
+                            <option>Trimestre</option>
+                            <option>Année actuelle</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Solde total</h3>
+                        <p class="metric">€ <span id="total-balance">0.00</span></p>
+                    </div>
+                    <div class="card">
+                        <h3>Revenus (mois)</h3>
+                        <p class="metric positive">+ € <span id="month-income">0.00</span></p>
+                    </div>
+                    <div class="card">
+                        <h3>Dépenses (mois)</h3>
+                        <p class="metric negative">- € <span id="month-expenses">0.00</span></p>
+                    </div>
+                    <div class="card">
+                        <h3>Épargne réalisée</h3>
+                        <p class="metric">€ <span id="savings">0.00</span></p>
+                    </div>
+                    <div class="card">
+                        <h3>Dépenses à venir</h3>
+                        <p class="metric">€ <span id="upcoming-expenses">0.00</span></p>
+                    </div>
+                    <div class="card">
+                        <h3>Revenus à venir</h3>
+                        <p class="metric positive">+ € <span id="upcoming-income">0.00</span></p>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div class="card full-width">
+                        <h3>Résumé des comptes</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Compte</th>
+                                    <th class="text-right">Revenus</th>
+                                    <th class="text-right">Dépenses</th>
+                                    <th class="text-right">Solde</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accounts-summary-table">
+                                <tr>
+                                    <td colspan="4" class="text-center">Aucun compte</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div class="card">
+                        <h3>Top Dépenses</h3>
+                        <div id="top-expenses-list"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Top Revenus</h3>
+                        <div id="top-income-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN: Gestion des comptes -->
+            <section id="accounts" class="screen">
+                <div class="screen-header">
+                    <h2>Gestion des comptes</h2>
+                    <button class="btn btn-primary" id="add-account-btn">+ Nouveau compte</button>
+                </div>
+
+                <div class="card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Type</th>
+                                <th class="text-right">Solde</th>
+                                <th>État</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-table">
+                            <tr>
+                                <td colspan="5" class="text-center">Aucun compte</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Modal Compte -->
+                <div id="account-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Ajouter/Modifier un compte</h3>
+                        <form id="account-form">
+                            <div class="form-group">
+                                <label>Nom du compte *</label>
+                                <input type="text" id="account-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Type de compte *</label>
+                                <select id="account-type" required>
+                                    <option>Compte courant</option>
+                                    <option>Compte joint</option>
+                                    <option>Livret A</option>
+                                    <option>Compte épargne</option>
+                                    <option>Espèces</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Solde initial *</label>
+                                <input type="number" id="account-balance" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date du solde *</label>
+                                <input type="date" id="account-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="account-description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Couleur</label>
+                                <input type="color" id="account-color" value="#3498db">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="account-active" checked>
+                                    Compte actif
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN: Opérations -->
+            <section id="operations" class="screen">
+                <div class="screen-header">
+                    <h2>Opérations</h2>
+                    <button class="btn btn-primary" id="add-operation-btn">+ Nouvelle opération</button>
+                </div>
+
+                <div class="card">
+                    <div class="filters">
+                        <input type="text" id="operation-search" placeholder="Rechercher...">
+                        <select id="operation-account-filter">
+                            <option value="">Tous les comptes</option>
+                        </select>
+                        <select id="operation-category-filter">
+                            <option value="">Toutes les catégories</option>
+                        </select>
+                        <select id="operation-type-filter">
+                            <option value="">Tous les types</option>
+                            <option value="income">Revenus</option>
+                            <option value="expense">Dépenses</option>
+                        </select>
+                        <input type="date" id="operation-date-from" aria-label="Opérations à partir du" placeholder="Du">
+                        <input type="date" id="operation-date-to" aria-label="Opérations jusqu'au" placeholder="Au">
+                        <button id="operation-clear-filters" class="btn">Réinitialiser</button>
+                    </div>
+                    <p>Par défaut : les trois derniers mois. Effacez les dates pour afficher tout l'historique.</p>
+                </div>
+
+                <div class="card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Libellé</th>
+                                <th>Compte</th>
+                                <th>Catégorie</th>
+                                <th class="text-right">Dépense</th>
+                                <th class="text-right">Revenu</th>
+                                <th>Actions</th>
+                            </tr>
+                            <tr class="total-row">
+                                <th colspan="4" scope="row">Total des opérations affichées</th>
+                                <th class="text-right" id="operations-total-expenses">€ 0,00</th>
+                                <th class="text-right" id="operations-total-income">€ 0,00</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="operations-table">
+                            <tr>
+                                <td colspan="7" class="text-center">Aucune opération</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Modal Opération -->
+                <div id="operation-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Ajouter/Modifier une opération</h3>
+                        <form id="operation-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Date *</label>
+                                    <input type="date" id="operation-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Compte *</label>
+                                    <select id="operation-account" required></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Type *</label>
+                                    <select id="operation-type" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="income">Revenu</option>
+                                        <option value="expense">Dépense</option>
+                                        <option value="transfer">Virement</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Montant *</label>
+                                    <input type="number" id="operation-amount" step="0.01" required>
+                                </div>
+                            </div>
+                            <div id="transfer-fields" style="display:none;">
+                                <div class="form-group">
+                                    <label>Vers le compte *</label>
+                                    <select id="operation-transfer-to"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Catégorie *</label>
+                                <select id="operation-category" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Libellé</label>
+                                <input type="text" id="operation-label">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="operation-description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Commentaire</label>
+                                <input type="text" id="operation-comment">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN: Catégories -->
+            <section id="categories" class="screen">
+                <div class="screen-header">
+                    <h2>Catégories</h2>
+                    <div class="category-header-actions">
+                        <button class="btn" id="apply-category-palette-btn" type="button">Appliquer la palette pastel</button>
+                        <button class="btn btn-primary" id="add-category-btn">+ Nouvelle catégorie</button>
+                    </div>
+                </div>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-tab="expense-categories">Dépenses</button>
+                    <button class="tab-btn" data-tab="income-categories">Revenus</button>
+                </div>
+
+                <div id="expense-categories" class="tab-content active">
+                    <div class="categories-grid" id="expense-categories-list"></div>
+                </div>
+
+                <div id="income-categories" class="tab-content">
+                    <div class="categories-grid" id="income-categories-list"></div>
+                </div>
+
+                <!-- Modal Catégorie -->
+                <div id="category-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Ajouter/Modifier une catégorie</h3>
+                        <form id="category-form">
+                            <div class="form-group">
+                                <label>Nom *</label>
+                                <input type="text" id="category-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Type *</label>
+                                <select id="category-type" required>
+                                    <option value="expense">Dépense</option>
+                                    <option value="income">Revenu</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Couleur</label>
+                                <input type="color" id="category-color" value="#f48fb1">
+                            </div>
+                            <div class="form-group">
+                                <label>Icône</label>
+                                <input type="text" id="category-icon" placeholder="🍔">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN: Opérations récurrentes -->
+            <section id="recurring" class="screen">
+                <div class="screen-header">
+                    <h2>Opérations récurrentes</h2>
+                    <button class="btn btn-primary" id="add-recurring-btn">+ Nouvelle récurrence</button>
+                </div>
+
+                <div class="card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Libellé</th>
+                                <th>Compte</th>
+                                <th>Montant</th>
+                                <th>Fréquence</th>
+                                <th>Prochaine</th>
+                                <th>État</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recurring-table">
+                            <tr>
+                                <td colspan="7" class="text-center">Aucune récurrence</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Modal Récurrence -->
+                <div id="recurring-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Ajouter/Modifier une récurrence</h3>
+                        <form id="recurring-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Libellé *</label>
+                                    <input type="text" id="recurring-label" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Compte *</label>
+                                    <select id="recurring-account" required></select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Type *</label>
+                                    <select id="recurring-type" required>
+                                        <option value="income">Revenu</option>
+                                        <option value="expense">Dépense</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Montant *</label>
+                                    <input type="number" id="recurring-amount" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Catégorie *</label>
+                                <select id="recurring-category" required></select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Fréquence *</label>
+                                    <select id="recurring-frequency" required>
+                                        <option value="daily">Quotidienne</option>
+                                        <option value="weekly">Hebdomadaire</option>
+                                        <option value="monthly">Mensuelle</option>
+                                        <option value="annual">Annuelle</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Première occurrence *</label>
+                                    <input type="date" id="recurring-start-date" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Fin (optionnel)</label>
+                                <input type="date" id="recurring-end-date">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="recurring-active" checked>
+                                    Récurrence active
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN: Analyse -->
+            <section id="analytics" class="screen">
+                <div class="screen-header">
+                    <h2>Analyse et statistiques</h2>
+                </div>
+
+                <div class="card">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>Période:</label>
+                            <select id="analytics-period">
+                                <option>Mois actuel</option>
+                                <option>Mois précédent</option>
+                                <option>Trimestre</option>
+                                <option>Année actuelle</option>
+                                <option>Personnalisée</option>
+                            </select>
+                        </div>
+                        <div id="custom-period-fields" style="display:none;">
+                            <input type="date" id="analytics-from">
+                            <input type="date" id="analytics-to">
+                        </div>
+                        <div class="filter-group">
+                            <label>Comptes:</label>
+                            <select id="analytics-accounts" multiple></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <p>Sélectionnez une ou plusieurs catégories en cliquant sur les graphiques ou leurs légendes. La couronne extérieure du graphique circulaire permet d'ajouter d'autres catégories. Les deux graphiques sont filtrés ensemble ; le résumé et le tableau restent inchangés.</p>
+                    <p id="analytics-selection-status" aria-live="polite">Toutes les catégories</p>
+                    <button id="analytics-clear-categories" class="btn" type="button" disabled>Effacer la sélection des catégories</button>
+                </div>
+
+                <div class="analytics-row">
+                    <div class="card">
+                        <h3>Résumé</h3>
+                        <table class="summary-table">
+                            <tr>
+                                <td>Total revenus</td>
+                                <td class="text-right positive">€ <span id="analytics-total-income">0.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>Total dépenses</td>
+                                <td class="text-right negative">€ <span id="analytics-total-expenses">0.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>Différence</td>
+                                <td class="text-right">€ <span id="analytics-difference">0.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>Moyenne mensuelle</td>
+                                <td class="text-right">€ <span id="analytics-average">0.00</span></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>Dépenses par catégorie</h3>
+                        <canvas id="expenses-by-category-chart" width="300" height="300" role="img" aria-label="Répartition des dépenses par catégorie. Utilisez la légende pour sélectionner les catégories au clavier."></canvas>
+                        <p id="expenses-chart-empty">Aucune dépense pour la sélection.</p>
+                        <p id="expenses-chart-warning" hidden>Les catégories de dépenses à montant négatif ne peuvent pas être représentées dans le graphique circulaire.</p>
+                        <ul id="expenses-chart-legend" class="chart-legend"></ul>
+                    </div>
+                </div>
+
+                <div class="card full-width">
+                    <h3>Revenus et dépenses par mois et par catégorie</h3>
+                    <p>Pour chaque mois : R = revenus, D = dépenses. Les montants négatifs sont sous l'axe zéro.</p>
+                    <p id="monthly-chart-empty" hidden></p>
+                    <div class="chart-scroll">
+                        <svg id="monthly-category-chart" height="320" aria-label="Revenus et dépenses mensuels par catégorie"></svg>
+                    </div>
+                    <ul id="monthly-chart-legend" class="chart-legend"></ul>
+                </div>
+
+                <div class="card full-width">
+                    <h3>Dépenses par catégorie (Tableau)</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th class="text-right">Montant</th>
+                                <th class="text-right">%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analytics-categories-table">
+                            <tr>
+                                <td colspan="3" class="text-center">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SCREEN: Prévisionnel -->
+            <section id="forecast" class="screen">
+                <div class="screen-header">
+                    <h2>Prévisionnel budgétaire</h2>
+                </div>
+
+                <div class="card">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>Vue:</label>
+                            <select id="forecast-view">
+                                <option>Mensuelle</option>
+                                <option>Hebdomadaire</option>
+                                <option>Annuelle</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Historique:</label>
+                            <select id="forecast-history">
+                                <option>3 mois</option>
+                                <option>6 mois</option>
+                                <option>12 mois</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card full-width">
+                    <h3>Prévisions futures</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Période</th>
+                                <th class="text-right">Revenus prévus</th>
+                                <th class="text-right">Dépenses récurrentes</th>
+                                <th class="text-right">Dépenses estimées</th>
+                                <th class="text-right">Total sorties</th>
+                                <th class="text-right">Solde prévisionnel</th>
+                            </tr>
+                            <tr class="total-row">
+                                <th scope="row">Total des périodes affichées</th>
+                                <th class="text-right" id="forecast-total-income">€ 0,00</th>
+                                <th class="text-right" id="forecast-total-recurring">€ 0,00</th>
+                                <th class="text-right" id="forecast-total-expenses">€ 0,00</th>
+                                <th class="text-right" id="forecast-total-outflows">€ 0,00</th>
+                                <th class="text-right" id="forecast-total-balance">€ 0,00</th>
+                            </tr>
+                        </thead>
+                        <tbody id="forecast-table">
+                            <tr>
+                                <td colspan="6" class="text-center">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card full-width">
+                    <h3>Moyennes historiques par catégorie</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th class="text-right">Hebdomadaire</th>
+                                <th class="text-right">Mensuelle</th>
+                                <th class="text-right">Annuelle</th>
+                                <th>Modifier</th>
+                            </tr>
+                            <tr class="total-row">
+                                <th scope="row">Total des moyennes affichées</th>
+                                <th class="text-right" id="averages-total-weekly">€ 0,00</th>
+                                <th class="text-right" id="averages-total-monthly">€ 0,00</th>
+                                <th class="text-right" id="averages-total-annual">€ 0,00</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="averages-table">
+                            <tr>
+                                <td colspan="5" class="text-center">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SCREEN: Importation/Exportation -->
+            <section id="import-export" class="screen">
+                <div class="screen-header">
+                    <h2>Gestion des données</h2>
+                </div>
+
+                <div class="card">
+                    <h3>📥 Importation</h3>
+                    <p>Importez un fichier JSON précédemment exporté pour restaurer vos données.</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <button id="load-test-data-btn" class="btn btn-primary" style="background: #27ae60; margin-bottom: 1rem; width: 100%;">📊 Charger données de test (2 ans)</button>
+                        <input type="file" id="import-file" accept=".json" style="margin: 1rem 0;">
+                        <button id="import-btn" class="btn btn-primary">Importer un fichier</button>
+                    </div>
+                    <div id="import-preview" style="margin-top: 1rem;"></div>
+                </div>
+
+                <div class="card">
+                    <h3>📤 Exportation</h3>
+                    <p>Téléchargez toutes vos données au format JSON pour sauvegarde.</p>
+                    <button id="export-btn" class="btn btn-primary">Exporter les données</button>
+                </div>
+            </section>
+
+            <!-- SCREEN: Paramètres -->
+            <section id="settings" class="screen">
+                <div class="screen-header">
+                    <h2>Paramètres</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Général</h3>
+                    <div class="form-group">
+                        <label>Devise:</label>
+                        <select id="setting-currency">
+                            <option selected>Euro (€)</option>
+                            <option>Dollar ($)</option>
+                            <option>Livre (£)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Format des dates:</label>
+                        <select id="setting-date-format">
+                            <option selected>Français (JJ/MM/YYYY)</option>
+                            <option>ISO (YYYY-MM-DD)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Premier jour de la semaine:</label>
+                        <select id="setting-week-start">
+                            <option selected>Lundi</option>
+                            <option>Dimanche</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Apparence</h3>
+                    <div class="form-group">
+                        <label>Thème:</label>
+                        <select id="setting-theme">
+                            <option value="light">Clair</option>
+                            <option value="dark">Sombre</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Prévisions</h3>
+                    <div class="form-group">
+                        <label>Période historique par défaut:</label>
+                        <select id="setting-history-period">
+                            <option>3 mois</option>
+                            <option selected>6 mois</option>
+                            <option>12 mois</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Durée de projection:</label>
+                        <select id="setting-forecast-duration">
+                            <option>1 mois</option>
+                            <option selected>3 mois</option>
+                            <option>6 mois</option>
+                            <option>12 mois</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Données</h3>
+                    <button id="clear-data-btn" class="btn btn-danger">Supprimer toutes les données</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="test-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
