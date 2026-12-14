@@ -1,0 +1,135 @@
+{
+  "app": "SuiviConsommations",
+  "version": 1,
+  "exportedAt": "2026-12-14T21:25:21.790+01:00",
+  "categories": [
+    {
+      "id": "electricite",
+      "name": "Électricité",
+      "unit": "kWh",
+      "color": "#ffb020",
+      "active": true
+    },
+    {
+      "id": "gaz",
+      "name": "Gaz",
+      "unit": "kWh",
+      "color": "#398bff",
+      "active": true
+    },
+    {
+      "id": "eau",
+      "name": "Eau",
+      "unit": "m³",
+      "color": "#00d6d6",
+      "active": true
+    }
+  ],
+  "readings": [
+    {
+      "id": "elec-2026-01-01",
+      "categoryId": "electricite",
+      "date": "2026-01-01",
+      "value": 10000,
+      "comment": "Index initial"
+    },
+    {
+      "id": "elec-2026-02-01",
+      "categoryId": "electricite",
+      "date": "2026-02-01",
+      "value": 10350,
+      "comment": "Consommation de janvier"
+    },
+    {
+      "id": "elec-2026-03-01",
+      "categoryId": "electricite",
+      "date": "2026-03-01",
+      "value": 10780,
+      "comment": "Consommation de février"
+    },
+    {
+      "id": "elec-2026-04-01",
+      "categoryId": "electricite",
+      "date": "2026-04-01",
+      "value": 11200,
+      "comment": "Consommation de mars"
+    },
+    {
+      "id": "elec-2026-05-01",
+      "categoryId": "electricite",
+      "date": "2026-05-01",
+      "value": 11650,
+      "comment": "Consommation d'avril"
+    },
+    {
+      "id": "gaz-2026-01-01",
+      "categoryId": "gaz",
+      "date": "2026-01-01",
+      "value": 3000,
+      "comment": "Index initial"
+    },
+    {
+      "id": "gaz-2026-02-01",
+      "categoryId": "gaz",
+      "date": "2026-02-01",
+      "value": 3120,
+      "comment": "Consommation de janvier"
+    },
+    {
+      "id": "gaz-2026-03-01",
+      "categoryId": "gaz",
+      "date": "2026-03-01",
+      "value": 3260,
+      "comment": "Consommation de février"
+    },
+    {
+      "id": "gaz-2026-04-01",
+      "categoryId": "gaz",
+      "date": "2026-04-01",
+      "value": 3375,
+      "comment": "Consommation de mars"
+    },
+    {
+      "id": "gaz-2026-05-01",
+      "categoryId": "gaz",
+      "date": "2026-05-01",
+      "value": 3510,
+      "comment": "Consommation d'avril"
+    },
+    {
+      "id": "eau-2026-01-01",
+      "categoryId": "eau",
+      "date": "2026-01-01",
+      "value": 150,
+      "comment": "Index initial"
+    },
+    {
+      "id": "eau-2026-02-01",
+      "categoryId": "eau",
+      "date": "2026-02-01",
+      "value": 158,
+      "comment": "Consommation de janvier"
+    },
+    {
+      "id": "eau-2026-03-01",
+      "categoryId": "eau",
+      "date": "2026-03-01",
+      "value": 167,
+      "comment": "Consommation de février"
+    },
+    {
+      "id": "eau-2026-04-01",
+      "categoryId": "eau",
+      "date": "2026-04-01",
+      "value": 174,
+      "comment": "Consommation de mars"
+    },
+    {
+      "id": "eau-2026-05-01",
+      "categoryId": "eau",
+      "date": "2026-05-01",
+      "value": 185,
+      "comment": "Consommation d'avril"
+    }
+  ]
+}

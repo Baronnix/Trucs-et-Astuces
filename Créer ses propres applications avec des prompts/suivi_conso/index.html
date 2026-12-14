@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131f">
+  <title>Suivi Consommations</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Accueil">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Suivi <b>Conso</b></span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard"><span data-icon="layout-dashboard"></span>Tableau de bord</a>
+        <a class="nav-link" href="#readings" data-view="readings"><span data-icon="activity"></span>Relevés</a>
+        <a class="nav-link" href="#categories" data-view="categories"><span data-icon="layers"></span>Catégories</a>
+        <a class="nav-link" href="#backup" data-view="backup"><span data-icon="database"></span>Sauvegarde</a>
+        <a class="nav-link" href="#settings" data-view="settings"><span data-icon="settings"></span>Paramètres</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><strong>Données locales</strong><small>Stockage sécurisé sur cet appareil</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Ouvrir le menu"><span data-icon="menu"></span></button>
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Vue d'ensemble</p>
+          <h1 id="pageTitle">Tableau de bord</h1>
+        </div>
+        <div class="top-actions">
+          <button class="btn secondary" id="resetFilters"><span data-icon="rotate-ccw"></span><span>Réinitialiser</span></button>
+          <button class="btn primary" id="addReadingBtn"><span data-icon="plus"></span><span>Ajouter un relevé</span></button>
+        </div>
+      </header>
+
+      <section class="filter-panel">
+        <div class="filter-top">
+          <div class="period-shortcuts" id="periodShortcuts">
+            <button data-period="all" class="active">Tout</button>
+            <button data-period="7">7 jours</button>
+            <button data-period="30">30 jours</button>
+            <button data-period="3m">3 mois</button>
+            <button data-period="6m">6 mois</button>
+            <button data-period="year">Cette année</button>
+            <button data-period="lastyear">Année passée</button>
+          </div>
+          <div class="date-range">
+            <label>Du <input type="text" id="dateFrom" placeholder="jj/mm/aaaa" inputmode="numeric"></label>
+            <label>Au <input type="text" id="dateTo" placeholder="jj/mm/aaaa" inputmode="numeric"></label>
+          </div>
+        </div>
+        <div class="category-filter" id="categoryFilter"></div>
+      </section>
+
+      <section id="dashboardView" class="view active">
+        <div class="metric-grid" id="metricGrid"></div>
+        <div class="summary-strip" id="summaryStrip"></div>
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">Analyse</p><h2>Évolution des consommations</h2></div>
+            <div class="segmented">
+              <select id="chartGranularity" aria-label="Granularité"><option value="day">Jour</option><option value="month">Mois</option><option value="year">Année</option></select>
+              <select id="chartMode" aria-label="Mode du graphique"><option value="total">Courbe totale</option><option value="delta">Delta</option></select>
+              <select id="chartType" aria-label="Type de graphique"><option value="line">Courbe</option><option value="bar">Barres</option></select>
+            </div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+          <div class="chart-wrap" id="chartWrap"><svg id="chartSvg" role="img" aria-label="Graphique des consommations"></svg><div class="chart-tooltip" id="chartTooltip"></div></div>
+          <p class="chart-note" id="chartNote"></p>
+        </div>
+      </section>
+
+      <section id="readingsView" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">Historique</p><h2>Relevés enregistrés</h2></div>
+            <div class="table-tools"><input type="search" id="readingSearch" placeholder="Rechercher…"><select id="readingSort"><option value="date-desc">Date décroissante</option><option value="date-asc">Date croissante</option><option value="category">Catégorie</option><option value="value-desc">Valeur décroissante</option></select></div>
+          </div>
+          <div class="table-scroll"><table><thead><tr><th>Date</th><th>Catégorie</th><th>Index</th><th>Unité</th><th>Depuis le précédent</th><th>Actions</th></tr></thead><tbody id="readingsTable"></tbody></table></div>
+          <div class="table-count" id="readingsCount"></div>
+        </div>
+      </section>
+
+      <section id="categoriesView" class="view">
+        <div class="section-heading"><div><p class="eyebrow">Configuration</p><h2>Catégories de consommation</h2></div><button class="btn primary" id="addCategoryBtn"><span data-icon="plus"></span>Nouvelle catégorie</button></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section id="backupView" class="view">
+        <div class="backup-hero panel">
+          <div class="backup-icon"><span data-icon="database"></span></div>
+          <div><p class="eyebrow">Portabilité</p><h2>Votre historique vous appartient</h2><p>Exportez une copie complète ou restaurez une sauvegarde JSON. Toutes les opérations restent sur votre appareil.</p></div>
+        </div>
+        <div class="backup-grid">
+          <div class="panel backup-card"><span data-icon="download"></span><h3>Exporter</h3><p>Téléchargez toutes les catégories, relevés et paramètres.</p><button class="btn primary" id="exportBtn">Exporter les données JSON</button></div>
+          <div class="panel backup-card"><span data-icon="upload"></span><h3>Importer</h3><p>Remplacez ou fusionnez vos données avec un fichier JSON valide.</p><button class="btn secondary" id="importBtn">Importer un fichier JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+        </div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <div class="panel settings-panel"><p class="eyebrow">Application</p><h2>Paramètres</h2><div class="setting-row"><div><strong>Thème sombre</strong><p>Interface sombre optimisée pour le monitoring.</p></div><span class="tag">Actif</span></div><div class="setting-row"><div><strong>Stockage local</strong><p>IndexedDB — aucune donnée n'est envoyée sur Internet.</p></div><span class="tag">Sécurisé</span></div><div class="setting-row"><div><strong>Version du format</strong><p>Format JSON version 1.</p></div><span class="tag">v1</span></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">Saisie</p><h2 id="modalTitle"></h2></div><button class="icon-btn" id="modalClose" aria-label="Fermer"><span data-icon="x"></span></button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/database.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
