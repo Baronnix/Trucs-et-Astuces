@@ -12,7 +12,7 @@ L'objectif est de pouvoir remplacer certaines applications payantes par des solu
 
 ### 📺 Vidéo
 
-Lien Youtube: [https://www.youtube.com/watch?v=OwqsR_-o-ag](https://www.youtube.com/watch?v=OwqsR_-o-ag)
+Lien Youtube: [https://www.youtube.com/watch?v=U4-cdFvNEOE](https://www.youtube.com/watch?v=U4-cdFvNEOE)
 
 ### Quelques exemples d'applications réalisables
 
