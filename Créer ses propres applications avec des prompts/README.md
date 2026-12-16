@@ -10,6 +10,10 @@ Dans ce tutoriel, nous allons découvrir comment utiliser **Visual Studio Code e
 
 L'objectif est de pouvoir remplacer certaines applications payantes par des solutions personnelles, développées sur mesure et utilisables directement depuis son navigateur Internet.
 
+### 📺 Vidéo
+
+Lien Youtube: [https://www.youtube.com/watch?v=OwqsR_-o-ag](https://www.youtube.com/watch?v=OwqsR_-o-ag)
+
 ### Quelques exemples d'applications réalisables
 
 - **Gestion de budget familial :** suivre ses revenus, ses dépenses, ses comptes bancaires et ses catégories de dépenses.
